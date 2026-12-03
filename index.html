@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Banao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="form">
+
+<header class="top">
+  <h1>Resume Banao</h1>
+  <p>Details bharo, resume turant ban jayega. Phir PDF save karo.</p>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Screen choose karo">
+  <button role="tab" id="tabForm" aria-selected="true">Details bharo</button>
+  <button role="tab" id="tabPrev" aria-selected="false">Resume dekho</button>
+</div>
+
+<main>
+  <section class="panel view-form" aria-label="Resume details">
+    <fieldset>
+      <legend>Aapki jaankari</legend>
+      <label for="name">Poora naam</label>
+      <input type="text" id="name" data-k="name" autocomplete="name">
+      <label for="role">Kaam ya course (jaise "BSc IT Student")</label>
+      <input type="text" id="role" data-k="role">
+      <div class="row2">
+        <div><label for="phone">Phone</label><input type="tel" id="phone" data-k="phone" autocomplete="tel"></div>
+        <div><label for="city">Sheher</label><input type="text" id="city" data-k="city"></div>
+      </div>
+      <label for="email">Email</label>
+      <input type="email" id="email" data-k="email" autocomplete="email">
+      <label for="summary">Apne baare mein 2-3 line</label>
+      <textarea id="summary" data-k="summary"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Padhai</legend>
+      <div id="eduList"></div>
+      <button class="btn small" id="addEdu" type="button">Padhai jodo</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Projects ya experience</legend>
+      <div id="workList"></div>
+      <button class="btn small" id="addWork" type="button">Project jodo</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills aur languages</legend>
+      <label for="skills">Skills (comma se alag karo)</label>
+      <textarea id="skills" data-k="skills" style="min-height:64px"></textarea>
+      <label for="langs">Languages (comma se alag karo)</label>
+      <input type="text" id="langs" data-k="langs">
+    </fieldset>
+
+    <fieldset>
+      <legend>Design</legend>
+      <label>Layout</label>
+      <div class="seg" id="tplSeg">
+        <button type="button" class="btn" data-tpl="simple" aria-pressed="true">Simple</button>
+        <button type="button" class="btn" data-tpl="sidebar" aria-pressed="false">Sidebar</button>
+      </div>
+      <label>Rang</label>
+      <div class="swatches" id="swatches"></div>
+    </fieldset>
+
+    <button class="btn danger small" id="clearAll" type="button">Sab saaf karke naya resume</button>
+  </section>
+
+  <section class="panel view-preview" aria-label="Resume preview">
+    <div class="actions">
+      <button class="btn primary" id="printBtn" type="button">PDF save / print karo</button>
+    </div>
+    <div class="stage" id="stage"><div id="scaler"><div id="sheet" class="simple"></div></div></div>
+    <p class="hint">PDF ke liye: print dabao, phir "Save as PDF" chuno. Margins "None" rakhna.</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
